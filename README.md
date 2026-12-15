@@ -2,6 +2,8 @@
 
 Tema para os widgets nativos do Flutter. Você escolhe a cor, o estilo, a densidade e a fonte, e o `FilledButton`, o `TextField`, o `Card` e os outros já saem com ele, no claro e no escuro. O contraste do texto é calculado a partir da sua cor.
 
+**[Abrir o criador de temas](https://diegolima362.github.io/amil_ui_flutter/)**
+
 Precisa do Flutter 3.44 e do Dart 3.14 ou mais novos. O pacote está na versão 0.1.0, e a API ainda pode mudar. Para atualizar só quando quiser, fixe um commit em `ref` no `pubspec.yaml`.
 
 ## Do zero ao app rodando
@@ -262,9 +264,9 @@ Só o que o Flutter não tem pronto:
 
 ## Criador
 
-Fica em `example`, em inglês, e abre na aba Create. Ela muda cores, vibe, fontes, densidade, cantos, bordas, sombra, fundo, contraste e cada token, avisa quando o contraste fica abaixo do mínimo e mostra um app de exemplo em celular, tablet e desktop. **Get code** dá o arquivo Dart. A aba Gallery mostra os temas prontos, e tocar num deles abre o tema em Create. A aba Components mostra os widgets nativos com o tema em edição.
+Está [no ar](https://diegolima362.github.io/amil_ui_flutter/), em inglês, e o código fica em `example`. Abre na aba Create. Ela muda cores, vibe, fontes, densidade, cantos, bordas, sombra, fundo, contraste e cada token, avisa quando o contraste fica abaixo do mínimo e mostra um app de exemplo em celular, tablet e desktop. **Get code** dá o arquivo Dart. A aba Gallery mostra os temas prontos, e tocar num deles abre o tema em Create. A aba Components mostra os widgets nativos com o tema em edição.
 
-O criador guarda o tema em edição no navegador, e **Reset** volta ao padrão. Para usar em outro computador, leve o arquivo Dart. Para editar com hot reload, rode `flutter run -d chrome` nessa pasta. Para ver o vidro de verdade, rode no simulador do iPhone, porque a web mostra uma versão mais simples.
+O criador guarda o tema em edição no navegador, e **Reset** volta ao padrão. Para usar em outro computador, leve o arquivo Dart. Para editar com hot reload, rode `flutter run -d chrome` em `example`. Para ver o vidro de verdade, rode no simulador do iPhone, porque a web mostra uma versão mais simples.
 
 ## Desenvolver o pacote
 
@@ -272,7 +274,13 @@ O criador guarda o tema em edição no navegador, e **Reset** volta ao padrão. 
 flutter test
 ```
 
-`lib/src/tokens.g.dart` e `test/brand_fixture.json` são gerados fora deste repositório. Não edite à mão.
+Os valores padrão dos tokens ficam em `tool/tokens.json`. Depois de mudar um, gere o código:
+
+```bash
+dart run tool/generate_tokens.dart
+```
+
+Cada envio para a `main` roda os testes e, se passarem, atualiza o criador no GitHub Pages.
 
 ## Licença
 

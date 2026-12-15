@@ -1,4 +1,4 @@
-// Gerado de tokens/tokens.json. Não edite: rode pnpm build.
+// Gerado de tool/tokens.json. Não edite: rode dart run tool/generate_tokens.dart.
 // dart format off
 
 import 'package:flutter/widgets.dart';
@@ -132,7 +132,7 @@ abstract final class Easings {
   static const inOut = Cubic(0.77, 0, 0.175, 1);
 }
 
-/// Todas as cores, na ordem de `tokens/tokens.json`.
+/// Todas as cores, na ordem de `tool/tokens.json`.
 const colorTokens = [
   $background,
   $foreground,

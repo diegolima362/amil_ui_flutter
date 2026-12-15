@@ -1,6 +1,3 @@
-import 'dart:convert';
-import 'dart:io';
-
 import 'package:amil_ui/src/brand.dart';
 import 'package:amil_ui/src/oklch.dart';
 import 'package:amil_ui/src/tokens.g.dart';
@@ -9,12 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mix/mix.dart';
 
 void main() {
-  final fixture = jsonDecode(
-    File('test/brand_fixture.json').readAsStringSync(),
-  ) as List<dynamic>;
-  Color parse(String hex) =>
-      Color(0xFF000000 | int.parse(hex.substring(1), radix: 16));
-  final brands = [for (final sample in fixture) parse(sample['brand'])];
+  // 24 matizes em 5 luzes, mais preto, cinza e branco.
+  final brands = [
+    for (var hue = 0.0; hue < 360; hue += 15)
+      for (final light in [0.1, 0.35, 0.5, 0.7, 0.9])
+        HSLColor.fromAHSL(1, hue, 0.9, light).toColor(),
+    const Color(0xFF000000),
+    const Color(0xFF808080),
+    const Color(0xFFFFFFFF),
+  ];
 
   for (final brightness in Brightness.values) {
     test('qualquer cor mantém o contraste no tema ${brightness.name}', () {
@@ -39,23 +39,6 @@ void main() {
       }
     });
   }
-
-  test('dá as mesmas cores que o React', () {
-    for (final sample in fixture) {
-      for (final brightness in Brightness.values) {
-        final tokens = brandTokens(parse(sample['brand']), brightness);
-        final expected = sample[brightness.name] as Map<String, dynamic>;
-        expect(tokens.length, expected.length);
-        for (final MapEntry(:key, :value) in tokens.entries) {
-          expect(
-            value,
-            parse(expected[key.name]),
-            reason: '${key.name} com ${sample['brand']} em ${brightness.name}',
-          );
-        }
-      }
-    }
-  });
 
   test('a cor informada é usada sem alteração', () {
     const brand = Color(0xFF0F766E);
