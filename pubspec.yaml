@@ -1,0 +1,29 @@
+name: amil_ui
+description: Tema para os widgets nativos do Flutter, com tokens, claro e escuro e contraste calculado.
+version: 0.1.0
+repository: https://github.com/diegolima362/amil_ui_flutter
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  google_fonts: ^9.0.0
+  liquid_glass_widgets: ^1.30.0
+  material_ui: ^1.14.0
+  mix: ^2.5.0
+  naked_ui: ^1.5.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  fonts:
+    - family: Public Sans
+      fonts:
+        - asset: assets/fonts/PublicSans.ttf
