@@ -419,7 +419,7 @@ ThemeData nativeTheme(
     navigationBarTheme: NavigationBarThemeData(
       height: 64,
       elevation: 0,
-      backgroundColor: scheme.surfaceContainer,
+      backgroundColor: scheme.surface,
       indicatorColor: scheme.primaryContainer,
       iconTheme: .resolveWith(
         (states) => IconThemeData(

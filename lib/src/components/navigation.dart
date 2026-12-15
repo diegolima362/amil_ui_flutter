@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart'
 import 'package:naked_ui/naked_ui.dart';
 
 import '../adaptive_size.dart';
+import '../character.dart';
 import '../tokens.g.dart';
 import 'focus_halo.dart';
 import 'glass.dart';
@@ -218,21 +219,33 @@ class _AmilNavigationState extends State<AmilNavigation> {
     _itemHeight(context, horizontal: false) + _barInset * 3,
   ).toDouble();
 
-  Widget _materialBar(BuildContext context) => NavigationBar(
-    height: _materialHeight(context),
-    selectedIndex: widget.selected,
-    onDestinationSelected: (index) {
-      _setVisible(true);
-      widget.onSelect(index);
-    },
-    destinations: [
-      for (final item in widget.items)
-        NavigationDestination(
-          icon: Icon(item.icon),
-          selectedIcon: Icon(item.selectedIcon ?? item.icon, fill: 1),
-          label: item.label,
+  /// Da cor do fundo, separada do conteúdo só por uma linha.
+  Widget _materialBar(BuildContext context) => DecoratedBox(
+    position: .foreground,
+    decoration: BoxDecoration(
+      border: Border(
+        top: BorderSide(
+          color: $border.resolve(context),
+          width: $borderWidth.resolve(context),
         ),
-    ],
+      ),
+    ),
+    child: NavigationBar(
+      height: _materialHeight(context),
+      selectedIndex: widget.selected,
+      onDestinationSelected: (index) {
+        _setVisible(true);
+        widget.onSelect(index);
+      },
+      destinations: [
+        for (final item in widget.items)
+          NavigationDestination(
+            icon: Icon(item.icon),
+            selectedIcon: Icon(item.selectedIcon ?? item.icon, fill: 1),
+            label: item.label,
+          ),
+      ],
+    ),
   );
 
   Widget _bottomBar(BuildContext context, double itemHeight) {

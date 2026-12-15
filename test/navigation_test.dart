@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart'
     show GlassTabBar;
 import 'package:material_ui/material_ui.dart'
-    show DefaultMaterialLocalizations, NavigationBar;
+    show DefaultMaterialLocalizations, NavigationBar, Theme;
 
 void main() {
   Future<void> pump(
@@ -145,6 +145,12 @@ void main() {
         await tester.pumpAndSettle();
         final bar = tester.getRect(find.byType(NavigationBar));
         expect((bar.left, bar.right, bar.bottom), (0, 360, 640));
+        // Da cor do fundo: quem separa é a linha.
+        final theme = Theme.of(tester.element(find.byType(NavigationBar)));
+        expect(
+          theme.navigationBarTheme.backgroundColor,
+          theme.colorScheme.surface,
+        );
         expect(bar.height, scale == 1 ? lessThan(84) : greaterThan(64));
         expect(tester.takeException(), isNull);
       }
